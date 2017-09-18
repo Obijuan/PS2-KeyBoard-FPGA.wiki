@@ -1,12 +1,12 @@
 # Controlador de teclado PS/2 para FPGAs
 
-![](ps2-keyboard-01.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-01.jpg)
 
 **Controlador** de **teclado PS/2** para FPGAs libres. Usa tu teclado viejo para controlar tus circuitos
 
 En esta **animación** se puede ver el controlador en una **Icezum Alhambra**, al que se le ha conectado un teclado PS/2. Con las teclas 1,2,3 y 4 se cambia de estado los leds
 
-![](ps2-keyboard-02.gif)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-02.gif)
 
 ## Contenido
 
@@ -23,7 +23,7 @@ TODO
 
 Los teclados [PS/2](https://es.wikipedia.org/wiki/PS/2) tienen un conector [Mini-DIN](https://es.wikipedia.org/wiki/Conector_Mini-DIN) macho de 6 pines
 
-![](ps2-keyboard-03.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-03.jpg)
 
 De todos ellos, sólo se usan **4**:
 
@@ -34,11 +34,11 @@ De todos ellos, sólo se usan **4**:
 
 La **disposición** de los pines en el **conector macho** es:
 
-![](ps2-keyboard-04.png)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-04.png)
 
 El **esquema de conexionado** para una tarjeta icezum alhambra es el siguiente. Se han utilizado los pines **D0** y **D1** para las señales de **CLK** y **DATA** respectivamente, pero se podrían emplear cualquier otros (desde D0 hasta D13)
 
-![](ps2-keyboard-05.png)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-05.png)
 
 Para el **conexionado** hay dos opciones:
 
@@ -49,7 +49,7 @@ Para el **conexionado** hay dos opciones:
 
 Para conectar fácilmente el teclado a la Icezum Alhambra, podemos utilizar una **placa nuestra** con los componentes soldados
 
-![](ps2-keyboard-06.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-06.jpg)
 
 La **lista de materiales** son:
 
@@ -59,16 +59,16 @@ La **lista de materiales** son:
 
 La placa tiene las 4 señales accesibles desde los pines 4 macho
 
-![](ps2-keyboard-07.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-07.jpg)
 
 Inicialmente tenía colocadas resistencias de 1K, sin embargo, dieron problemas con los conversores de nivel de la Icezum Alhambra, por lo que corté las patas por arriba y soldé las nuevas de 330 ohm. La placa es un poco chapucera, pero hace su función :-)
 
 Esta es la **vista inferior**
 
-![](ps2-keyboard-08.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-08.jpg)
 
 Y la conectamos a la **Icezum Alhambra** por medio de **cables hembra-hembra**. Luego enchufamos el teclado y ... ¡Ya estamos listos!
 
-![](ps2-keyboard-09.jpg)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-09.jpg)
 
 

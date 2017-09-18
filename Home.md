@@ -14,6 +14,13 @@ En esta **animación** se puede ver el controlador en una **Icezum Alhambra**, a
 * [Conexión del teclado a la FPGA](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#conexi%C3%B3n-del-teclado-a-la-fpga)
   * [Conexionado con placa propia](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#conexionado-con-placa-propia)
 * [Probando el teclado](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#probando-el-teclado)
+* [Detalles del controlador de bajo nivel](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#detalles-del-controlador-ps2-de-bajo-nivel)
+  * [Enviando códigos por el puerto serie](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#enviado-c%C3%B3digos-por-el-puerto-serie)
+* [Controlador Superior](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#controlador-superior)
+* [Mapa de los códigos](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#mapa-de-c%C3%B3digos)
+* [Más información](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#m%C3%A1s-informaci%C3%B3n)
+* [Autor](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#autor)
+* [Licencia](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#licencia)
 
 ## Material necesario
 

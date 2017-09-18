@@ -122,7 +122,7 @@ Al **apretar** una tecla normal, el teclado envía su **código de 8 ***. Al sol
 
 Ahora, si apretamos y soltamos la **tecla a**, veremos que se reciben los bytes **1C F0 1C** en el terminal de comunicaciones
 
-![](ps2-keyboard-14.png)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-14.png)
 
 ## Controlador superior
 
@@ -137,7 +137,7 @@ Por ello, necesitamos un **controlador superior** que gestione todos los posible
   * **code**: Código de 8 bits de la tecla pulsada o soltada
 
 
-  En el ejemplo [05-keyboard-break-LEDs]() se captura en un **registro** el código de las **teclas pulsadas**, y se muestra por los leds
+  En el ejemplo [05-keyboard-break-LEDs](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/ps2-keyb-collection/examples/05-keyboard-break-LEDs.ice) se captura en un **registro** el código de las **teclas pulsadas**, y se muestra por los leds
 
   ![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-15.png)
 
@@ -145,7 +145,7 @@ Si en vez de la señal make, usamos break, se captura el código en el momento d
 
 Finalmente, el circuito [09-key-leds-2.ice]() se muestra un ejemplo de un circuito que cambia el estado de los leds del 0 a 3 al **pulsar las teclas 1,2,3 ó 4** (y sólo esas)
 
-![](ps2-keyboard-16.png)
+![https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/ps2-keyb-collection/examples/09-key-leds-2.ice](ps2-keyboard-16.png)
 
 Su funcioamiento se puede ver en la animación de portada de esta documentación
 

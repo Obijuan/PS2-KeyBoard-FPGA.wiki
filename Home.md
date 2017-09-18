@@ -91,7 +91,96 @@ Para probar el teclado PS/2 sigue los **estos pasos**:
 
 ![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-11.gif)
 
-## Detalles del controlador PS/2
+## Detalles del controlador PS/2 de bajo nivel
 
-TODO
+La comunicación con el Teclado es de tipo **serie síncrona**. El teclado envía los datos se envían por la señal de **DATA**, y el reloj por **CLK**. Los datos están disponibles para su lectura en el **flanco de bajada de CLK**
+
+Los datos se envían en **tramas de 11 bits**, con esta estructura: **(Start)(datos)(Paridad)(Stop)** donde:
+
+* **START**: 1 Bit de start (Es siempre 0)
+* **DATOS**: 8 bits. Llega primero el **bit menos significativo**
+* **PARIDAD**: 1 bit de paridad
+* **STOP**: 1 bit de stop (siempre 1)
+
+El **el esquema del controlador** se muestra a continuación:
+
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-12.png)
+
+Está formado por un registro de **desplazamiento de 10 bits**, que está dividido en 2: uno de 2 bits y otro de 8 bits. Los datos llegan en serie y van entrando en el registro. Al cabo de **11 pulsos de reloj de PS2_CLK**, en el registro de 8 bits tendremos el dato, y en el de 2 bits los bits de paridad y stop (el último en llegar). El bit de start no se almacena
+
+Tanto la señal de reloj como la de datos se pasan por 2 biestables D para que se **sincronicen con el reloj interno** (es un requerimiento de las reglas de diseño síncrono)
+
+La señal de reloj del PS/2 se **invierte** (porque es activa en flanco de bajada) y los flancos se convierten en **pulsos**, que se usan como señal de temporización del desplazamiento y de incremento del contador de 11 bits. Este contador, que es módulo 11, emite un pulso cuando han llegado 11 flanco de subida del reloj, y por tanto, cada vez que se ha recibido un dato de 8 bits
+
+Este controlador de bajo nivel nos devuelve un **dato de 8 bits** y un **pulso indicando que está el dato listo**
+
+### Enviado códigos por el puerto serie
+
+Al **apretar** una tecla normal, el teclado envía su **código de 8 ***. Al soltarla envía primero el dato **F0** y luego el **código de la tecla**. Mediante este ejemplo hacemos que todos los códigos recibidos se envíen por el puerto serie y se vean en el terminal serie
+
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-13.png)
+
+Ahora, si apretamos y soltamos la **tecla a**, veremos que se reciben los bytes **1C F0 1C** en el terminal de comunicaciones
+
+![](ps2-keyboard-14.png)
+
+## Controlador superior
+
+El teclado nos envía varios bytes, según la tecla pulsada y si la hemos apretado o soltado. Además, para ampliar el número de teclas, algunas teclas envían primero el **código E0** para indicar que es un **código extendido**, y a continuación el código de la tecla
+
+Por ello, necesitamos un **controlador superior** que gestione todos los posibles casos. La interfaz de este controlador es:
+
+* **Entradas**: Las señales del PS/2: DATA y CLK
+* **Salidas**
+  * **make**: Pulso que indica si se ha apretado una tecla
+  * **break**: Pulso que indica que una tecla se ha soltado
+  * **code**: Código de 8 bits de la tecla pulsada o soltada
+
+
+  En el ejemplo [05-keyboard-break-LEDs]() se captura en un **registro** el código de las **teclas pulsadas**, y se muestra por los leds
+
+  ![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-15.png)
+
+Si en vez de la señal make, usamos break, se captura el código en el momento de liberar la tecla
+
+Finalmente, el circuito [09-key-leds-2.ice]() se muestra un ejemplo de un circuito que cambia el estado de los leds del 0 a 3 al **pulsar las teclas 1,2,3 ó 4** (y sólo esas)
+
+![](ps2-keyboard-16.png)
+
+Su funcioamiento se puede ver en la animación de portada de esta documentación
+
+El código leido por el controlador de alto nivel, se envía al **bus** donde están conectados los ****4 bloques de detección de la tecla. Cada uno de ellos tiene un **comparador** con el código correspondiete de la tecla. Si lo que se recibe es igual a la tecla esperada, se envía un **pulso** por su salida
+
+Este pulso se lleva a un **biestable T** para que cambie su estado, y se muestre por el correspondiente **led**
+
+## Mapa de códigos
+
+Los **códigos** corresponientes a las teclas se muestran en este dibujo. Son los códigos en amarillo. Están en hexadecimal
+
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-17.png)
+
+## Más información
+
+Para la generación de esta documentación, me he basado en la información encontrada en estos enlaces:
+
+* http://www.instructables.com/id/PS2-Keyboard-for-FPGA/
+* http://www.computer-engineering.org/ps2protocol/
+* https://github.com/OLIMEX/iCE40HX1K-EVB/blob/master/demo/ice40-io-video/example_0.v
+* http://retired.beyondlogic.org/keyboard/keybrd.htm
+
+* https://opencores.org/project,ps2
+
+* http://www.eecg.toronto.edu/~jayar/ece241_08F/AudioVideoCores/ps2/ps2.html
+
+## Autor
+
+* [Juan González Gómez](https://github.com/Obijuan) (Obijuan)
+
+## Licencia
+
+![](https://github.com/Obijuan/myslides/raw/master/wiki/attribution-share-alike-creative-commons-license.png)  
+[Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/)
+
+
+
 

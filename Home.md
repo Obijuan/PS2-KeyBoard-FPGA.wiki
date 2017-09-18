@@ -83,13 +83,13 @@ Para probar el teclado PS/2 sigue los **estos pasos**:
 
 3. **Ábrelo en Icestudio**
 
-![](ps2-keyboard-10.png)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-10.png)
 
 4. **Cárgalo en la Icezum Alhambra**
 
 5. **Pulsa cualquier tecla**. Su código aparecerá en los leds
 
-![](ps2-keyboard-11.gif)
+![](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/wiki/ps2-keyboard-11.gif)
 
 ## Detalles del controlador PS/2
 

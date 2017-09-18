@@ -10,7 +10,7 @@ En esta **animación** se puede ver el controlador en una **Icezum Alhambra**, a
 
 ## Contenido
 
-TODO
+* [Material necesario](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#material-necesario)
 
 ## Material necesario
 

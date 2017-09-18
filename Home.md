@@ -79,7 +79,7 @@ Para probar el teclado PS/2 sigue los **estos pasos**:
 
 1. **Conecta la Icezum Alhambra** al teclado, como se ha indicado en el apartado anterior
 
-2. **Baja este circuito de ejemplo**: [01-keyboard-leds.ice]()
+2. **Baja este circuito de ejemplo**: [01-keyboard-leds.ice](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/ps2-keyb-collection/examples/01-keyboard-leds.ice)
 
 3. **Ábrelo en Icestudio**
 

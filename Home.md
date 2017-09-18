@@ -12,6 +12,7 @@ En esta **animación** se puede ver el controlador en una **Icezum Alhambra**, a
 
 * [Material necesario](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#material-necesario)
 * [Conexión del teclado a la FPGA](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#conexi%C3%B3n-del-teclado-a-la-fpga)
+  * [Conexionado con placa propia](https://github.com/Obijuan/PS2-KeyBoard-FPGA/wiki#conexionado-con-placa-propia)
 
 ## Material necesario
 

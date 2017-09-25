@@ -151,7 +151,7 @@ Por ello, necesitamos un **controlador superior** que gestione todos los posible
 
 Si en vez de la señal make, usamos break, se captura el código en el momento de liberar la tecla
 
-Finalmente, el circuito [09-key-leds-2.ice]() se muestra un ejemplo de un circuito que cambia el estado de los leds del 0 a 3 al **pulsar las teclas 1,2,3 ó 4** (y sólo esas)
+Finalmente, el circuito [09-key-leds-2.ice](https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/ps2-keyb-collection/examples/09-key-leds-2.ice) se muestra un ejemplo de un circuito que cambia el estado de los leds del 0 a 3 al **pulsar las teclas 1,2,3 ó 4** (y sólo esas)
 
 ![https://github.com/Obijuan/PS2-KeyBoard-FPGA/raw/master/ps2-keyb-collection/examples/09-key-leds-2.ice](ps2-keyboard-16.png)
 
